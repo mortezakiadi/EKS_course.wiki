@@ -480,4 +480,31 @@ https://ec2spotworkshops.com/ec2-auto-scaling-with-multiple-instance-types-and-p
 
 https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md
 
+20) HPA Demo:
+
+20-1) First install the metric server:
+
+`kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
+
+and make sure that is installed in the `kube-system` namespace:
+
+`kubectl get pod -n kube-system`
+
+20-2) Create a folder in in the Cloud9 server called HPA and create the `hpa.yaml`
+
+20-3) Run:
+
+`kubectl get all`
+
+20-4) Create a new terminal and run the following command:
+
+`kubectl run -i --tty load-generator --rm --image=busybox --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"`
+
+20-5) Go back to the first terminal and run:
+
+`kubectl get hpa`
+
+20-6) Show the replica that goes up
+ 
+
 
