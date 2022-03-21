@@ -52,42 +52,45 @@ Welcome to the EKS_course wiki!
 
 3-1: 
 
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
-unzip awscliv2.zip
+`unzip awscliv2.zip`
 
-sudo ./aws/install
+`sudo ./aws/install`
 
 3-2:
 
-aws  —version
+`aws  —version`
 
 3-3: Checking the Cloud9 instance role:
 
-aws sts get-caller-identity 
+
+`aws sts get-caller-identity `
 
 3-4: Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
 
 3-5: 
-aws sts get-caller-identity
+
+`aws sts get-caller-identity`
 
 3-6:
 In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credentials—> disable AWS managed temporary credentials
 
 3-7: install kubectl 
 
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+`curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
 
-chmod +x kubectl
+`chmod +x kubectl`
 
-sudo mv kubectl /usr/local/bin
+`sudo mv kubectl /usr/local/bin`
 
-kubectl version  -short
+`kubectl version  -short`
 
 3-8: Showing the roles in IAM:
 
-EKSClusterCreator
-EKSClusterRole 
+`EKSClusterCreator`
+
+`EKSClusterRole `
 
 3-9: We need to create a VPC for our cluster. I use the instruction in this link:
 [VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
