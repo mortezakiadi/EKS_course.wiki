@@ -211,4 +211,57 @@ Go to each EC2 instance of node, click on networking tab —> show there are man
 
 # Module 4:
 
-[OCI Image Spec]( oci-image-spec.-v1.0.1.pdf - GitHubhttps://github.com › image-spec › releases › download › o...)
+1) [OCI Image Spec](https://github.com/opencontainers/image-spec)
+
+2) Creating a repo in ECR:
+
+2-1: Go to ECR in mgmt console
+
+2-1: Navigate to the sidebar and select Repositories under ECR
+
+2-3: Click on “`Create Repository`”
+
+2-4: Notice the registry name (accountID….).  We want to create a repository inside a registry 
+
+2-5: Let’s call it `myapp`
+
+2-6: If you want to disable `image mutation`, enable “`Tag immutability`”. You can configure a repository to be immutable to prevent image tags from being overwritten. After the repository is configured for immutable tags, an error is returned if you attempt to push an image with a tag that is already in the repository.
+
+2-7: In addition you can do image scanning —> this is a free feature. That uses the open source called  [Clair](https://github.com/quay/clair) 
+
+It helps in identifying software vulnerabilities in your container images by using the CVE (Common Vulnerabilities and Exposures) Database. 
+We “`enable`” it.
+
+2-8: If you want to encrypt the repository, this is the time to select it, otherwise it will be unencrypted for the rest of its life. We keep it “`disabled`” for this demo.
+
+2-9: `Create` the repository
+
+2-10: click on `push commands`
+
+2-11: Go to m3 folder, and copy and paste the commands in the that window to the Cloud9 console, staring with login all the way down
+
+2-12: Show in the console the image is pushed to the repository 
+
+2-13: Click on the details in the `Vulnerabilities` column. 
+
+2-14: OK now that we have the image in ECR, let’s deploy that app in the Kubernetes
+
+2-15: Create a folder called “`m4`” folder in the Cloud9
+
+2-16: Upload the `Deployment.yml` to “M4” folder in the Cloud9.
+
+2-17:  `cd m4`
+
+2-18: Change the image path to the image we created in the ECR
+
+2-19: Run: 
+`kubectl get deployment` —> there is no deployment 
+
+2-20: Run :
+
+ `kubectl apply -f deployment.yml`
+
+2-12: Run:
+
+`kubectl get deployment `
+
