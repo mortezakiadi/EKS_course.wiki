@@ -627,6 +627,50 @@ kubectl describe secret <<name of secret>>
 
 <img width="678" alt="image" src="https://user-images.githubusercontent.com/78783675/159365489-beb3b5c9-1ae4-4cbd-87ec-241d788441ff.png">
 
+2) Amazon EKS cluster endpoint access control:
+`https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html`
+
+3) Container Scanning:
+3-1) Twistlock:
+
+`https://github.com/twistlock`
+
+3-2) Aqua:
+`https://www.aquasec.com/`
+
+4) How is Bottlerocket different from Amazon Linux?
+
+`https://aws.amazon.com/bottlerocket/faqs/`
+
+5) AWS Secrets Controller PoC: integrating AWS Secrets Manager with Kubernetes:
+
+`https://aws.amazon.com/blogs/containers/aws-secrets-controller-poc/`
+
+6) AWS Secret Sidecar Injector:
+
+`https://github.com/aws-samples/aws-secret-sidecar-injector`
+
+7) How to use AWS Secrets & Configuration Provider with your Kubernetes Secrets Store CSI driver:
+
+`https://aws.amazon.com/blogs/security/how-to-use-aws-secrets-configuration-provider-with-kubernetes-secrets-store-csi-driver/`
+
+# Module 10:
+
+1) Kubernetes change log:
+
+`https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG`
+
+2) Amazon EKS Kubernetes versions
+`https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html`
+
+3) Self-managed node updates:
+
+`https://docs.aws.amazon.com/eks/latest/userguide/update-workers.html`
+
+4) Amazon EKS platform versions:
+
+`https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html`
+
 
 
 
