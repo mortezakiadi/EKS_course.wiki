@@ -474,7 +474,7 @@ Auto Discovery:
 https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/cloudprovider/aws/examples/cluster-autoscaler-autodiscover.yaml#L157
 
 
-19) If you want to learn about AutoScaling in EKS:
+19) If you want to learn more about AutoScaling in EKS:
 
 https://ec2spotworkshops.com/ec2-auto-scaling-with-multiple-instance-types-and-purchase-options.html
 
