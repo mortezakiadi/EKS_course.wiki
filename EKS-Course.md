@@ -265,3 +265,17 @@ We “`enable`” it.
 
 `kubectl get deployment `
 
+3) Helm: We need to keep track of Kubernetes application's resources
+
+<img width="664" alt="image" src="https://user-images.githubusercontent.com/78783675/159288555-84316ded-4d75-43eb-b82e-a0dd5d4f4828.png">
+
+4) Helm Templates
+
+<img width="1052" alt="image" src="https://user-images.githubusercontent.com/78783675/159288876-67b445ff-fdc4-43da-bd57-a7f8816745a0.png">
+
+5) Helm Releases vs Helm Revisions
+
+<img width="1336" alt="image" src="https://user-images.githubusercontent.com/78783675/159289268-0810c2a9-2d67-41f0-ad19-79e35014e66e.png">
+
+
+
