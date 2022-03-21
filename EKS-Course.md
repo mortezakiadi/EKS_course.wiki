@@ -467,5 +467,17 @@ curl https://raw.githubusercontent.com/aws-samples/amazon-cloudwatch-container-i
 <img width="701" alt="image" src="https://user-images.githubusercontent.com/78783675/159301661-2fe391a4-2481-412b-b998-daa84c95ddf6.png">
 
 
+18) How CA finds the associated ASG:
+
+Auto Discovery:
+
+https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/cloudprovider/aws/examples/cluster-autoscaler-autodiscover.yaml#L157
+
+
+19) If you want to learn about AutoScaling in EKS:
+
+https://ec2spotworkshops.com/ec2-auto-scaling-with-multiple-instance-types-and-purchase-options.html
+
+https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md
 
 
