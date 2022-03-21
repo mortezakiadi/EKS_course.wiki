@@ -512,7 +512,7 @@ https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insight
 
 22) A bit about logs:
 
-![image](https://user-images.githubusercontent.com/78783675/159359321-82c0d5b3-fe6b-497c-9a4a-4df4281a3328.png)
+![image](https://user-images.githubusercontent.com/78783675/159359767-9536a34f-7f1b-4c5d-8d67-9eadf5be8bee.png)
 
 23) 
 
