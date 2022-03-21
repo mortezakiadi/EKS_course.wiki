@@ -15,8 +15,7 @@ Welcome to the EKS_course wiki!
 
 4) **Pod to Pod (affinity and anti-affinity)**
 
-<img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159197340-04215bc2-1e96-4a18-9c49-452a516cdf4c.png">
-
+[OCI Image Spec](https://github.com/opencontainers/image-spec/releases/download/v1.0.1/oci-image-spec.-v1.0.1.pdf)
 5) [Raft](https://github.com/etcd-io/etcd/tree/master/raft)
 
 # Module 2:
