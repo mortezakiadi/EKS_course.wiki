@@ -607,7 +607,26 @@ https://aws.amazon.com/blogs/containers/getting-started-with-app-mesh-and-eks/
 https://aws.amazon.com/blogs/compute/learning-aws-app-mesh/
 
 
+# Module 8:
 
+1) Run: 
+
+`kubectl edit configmap aws-auth -n kube-system -o yaml`
+
+2) 
+`Data`
+`====`
+`mapRoles:`
+`----`
+`- rolearn: arn:aws:iam::024270670325:role/cluster-viewer`
+  `username: admin`
+  `groups:`
+    `- system:masters`
+`- groups:`
+  `- system:bootstrappers`
+  `- system:nodes`
+  `rolearn: arn:aws:iam::024270670325:role/MyEKSClusterNodeRole`
+  `username: system:node:{{EC2PrivateDNSName}}`
 
 
 
