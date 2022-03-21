@@ -452,3 +452,16 @@ Replace the region and cluster name in the following command (bold items):
 
 curl https://raw.githubusercontent.com/aws-samples/amazon-cloudwatch-container-insights/latest/k8s-deployment-manifest-templates/deployment-mode/daemonset/container-insights-monitoring/quickstart/cwagent-fluentd-quickstart.yaml | sed "s/{{cluster_name}}/**cluster-name**/;s/{{region_name}}/**cluster-region**/" | kubectl apply -f -
 
+13) The above command creates two DaemonSets, one for the `CloudWatch agent` and the other one the `Fluentd` .Those DaemonSets are created in the `amazon-cloudwatch`  namespace. We can check that by running :
+
+`kubectl get pod –n amazon-cloudwatch` 
+
+14) Now if you go to the `CloudWatch` --> click on `ContainerInsight` you can see that the ContainerInsight has been populated.
+
+15) Explore the `performance monitoring`, see how namespace view and pod view and service view looks like 
+
+16) See the view in map
+
+
+
+
