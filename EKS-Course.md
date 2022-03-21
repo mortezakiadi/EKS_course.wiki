@@ -613,20 +613,21 @@ https://aws.amazon.com/blogs/compute/learning-aws-app-mesh/
 
 `kubectl edit configmap aws-auth -n kube-system -o yaml`
 
-2) 
-`Data`
-`====`
-`mapRoles:`
-`----`
-`- rolearn: arn:aws:iam::024270670325:role/cluster-viewer`
-  `username: admin`
-  `groups:`
-    `- system:masters`
-`- groups:`
-  `- system:bootstrappers`
-  `- system:nodes`
-  `rolearn: arn:aws:iam::024270670325:role/MyEKSClusterNodeRole`
-  `username: system:node:{{EC2PrivateDNSName}}`
+Update the file
+
+2) Run:
+
+kubectl describe sa  default
+
+kubectl describe secret <<name of secret>>
+
+# Module 9:
+
+1) Control Plane and Worker Nodes:
+
+<img width="678" alt="image" src="https://user-images.githubusercontent.com/78783675/159365489-beb3b5c9-1ae4-4cbd-87ec-241d788441ff.png">
+
+
 
 
 
