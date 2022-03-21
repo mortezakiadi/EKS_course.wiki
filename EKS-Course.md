@@ -462,6 +462,10 @@ curl https://raw.githubusercontent.com/aws-samples/amazon-cloudwatch-container-i
 
 16) See the view in map
 
+17) HPA needs metric server inputs:
+
+<img width="701" alt="image" src="https://user-images.githubusercontent.com/78783675/159301661-2fe391a4-2481-412b-b998-daa84c95ddf6.png">
+
 
 
 
