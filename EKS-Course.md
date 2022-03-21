@@ -33,3 +33,74 @@ Welcome to the EKS_course wiki!
 
 5) [Admission Controllers](https://kubernetes.io/blog/2019/03/21/a-guide-to-kubernetes-admission-controllers/)
 
+# Module 3:
+
+1) [eksctl](https://eksctl.io/)
+
+2) Creating a docker image on the Cloud9 server:
+2-1: Create m3 folder
+2-2: cd m3
+2-3: Copy files into m3 folder
+2-4: What is inside each file?
+2-5: docker images
+2-6: docker build -t myapp .
+2-7: docker images
+2-8: docker run  - - name container1 -dp 8080:80 myapp
+2-9: preview
+
+3) Installing the tools on the Cloud9 server:
+3-1: 
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+
+3-2:
+aws  —version
+
+3-3: Checking the Cloud9 instance role:
+aws sts get-caller-identity 
+
+3-4: Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
+
+3-5: 
+aws sts get-caller-identity
+
+3-6:
+In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credentials—> disable AWS managed temporary credentials
+
+3-7: install kubectl 
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin
+kubectl version  -short
+
+3-8: Showing the roles in IAM:
+EKSClusterCreator
+EKSClusterRole 
+
+3-9: We need to create a VPC for our cluster. I use the instruction in this link:
+[VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+(https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+
+We use **Public and private subnets** —> there is a cloud formation template provided by the EKS team in that section
+
+Use Cloudformation to build that VPC
+
+3-10: See how the VPC looks like (NAT instances, public subnets, private subnets)
+
+3-11: (in a different browser)-->  switch role
+Switch role to EKSClusterCreator
+Create EKS cluster: Name —> MyCluster
+Role: this is the Role that the EKS will use to use your account—> Select EKSClusterRole
+
+Secret Encryption—> If we want to use Envelop encryption, we use this feature 
+
+In the VPC, we select the VPC that we have created before and in the subnet—> this is not about worker node subnets, this is about the subnets that Control Plane will put its ENI on them, we keep them all subnets for now
+
+Security Group:—> that is about the SG that we put for the worker nodes—> for now we leave that out 
+
+For endpoint—> select: public and private —>(See the advanced setting for security group)
+
+Logging—> all Disabled for now —> we enable them later
+
+Click on Create
