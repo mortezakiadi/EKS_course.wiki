@@ -12,3 +12,7 @@ Welcome to the EKS_course wiki!
 3) **Pod to Node Affinity**
 
 <img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159197239-f06ae4b8-31dc-4338-b240-eb0b3f18cbe4.png">
+
+4) **Pod to Pod (affinity and anti-affinity)**
+
+<img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159197340-04215bc2-1e96-4a18-9c49-452a516cdf4c.png">
