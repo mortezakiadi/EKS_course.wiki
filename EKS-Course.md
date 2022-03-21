@@ -210,4 +210,6 @@ Next step --> where the worker nodes will be located on —> best practice is to
 
 Go to each EC2 instance of node, click on networking tab —> show there are many IPs assigned to the node
 
+# Module 4:
 
+[OCI Image Spec]( oci-image-spec.-v1.0.1.pdf - GitHubhttps://github.com › image-spec › releases › download › o...)
