@@ -59,6 +59,7 @@ unzip awscliv2.zip
 sudo ./aws/install
 
 3-2:
+
 aws  —version
 
 3-3: Checking the Cloud9 instance role:
