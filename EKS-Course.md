@@ -102,7 +102,7 @@ Use Cloudformation to build that VPC
 
 3-10: See how the VPC looks like (NAT instances, public subnets, private subnets)
 
-3-11: ###Creating Control Plane###
+3-11: Creating Control Plane
 
 (in a different browser)-->  switch role
 
@@ -131,3 +131,83 @@ Click on `Create`
 `Certificate Authority `
 
 Both of them are available to you through console when you the EKS control plane is created 
+
+4: Updating the KubeConfig file on the Cloud9 server:
+
+4-1: At this point there is no API server configuration:
+
+`kubectl version --short `
+
+4-2: Run:
+ `aws eks help`
+
+we want to use _update-kubeconfig_
+
+
+4-3: Run:
+
+ `aws eks list-clusters`
+
+so through aws cli  I can see the cluster from this workstation… that is a good sign
+
+4-4: Now we want to look into the kube config and we do that by going to home directory:
+
+`cd ~`
+`ls -al`
+
+4-5: The following command creates the file for you:
+
+`aws eks update-kubeconfig  —-name MyCluster`
+
+
+After above command a new folder .kube has been created and inside that we have the config file
+
+4-6:  In the file, the context that is the ARN of the cluster has been added. If you `cat` the config file you see the certificate-authority-data: and server IP exactly the way they are in the console
+
+4-7: Not let’s run a command:
+
+`kubectl get nodes`
+
+We get login error. Why? 
+
+The issue is the role that we are running these commands now:
+
+4-8: Run:
+
+`aws sts get-caller-identity`
+
+You see that this is not the role that we created the cluster with it. EKS does not know Cloud9-wks role, it only knows "EKSClusterCreator”
+
+4-9: Let’s change the role of the Cloud9 server to the **EKSClusterCreator** and run the `kubectl get nodes` again
+
+We get no resource since we do not have a worker node and that is fine.
+
+4-10: Run:
+
+ `kubectl api-resources` 
+
+to see all the valid object types
+
+5: Creating Worker Nodes
+
+5-1: Go to EKS in console —> select the `cluster`—> select `Configuration`—>select `Compute`—> `Add NodeGroup`
+
+`Name: MyEKSClusterNodeGroup1`
+
+Select role: `MyEKSClusterNodeRole`
+
+`Next`
+
+`2,6,2—> min, max, desire`
+
+Next step --> where the worker nodes will be located on —> best practice is to put the worker nodes in the private subnet(remove all the subnets and add the Private subnets)
+
+`Create`
+
+5-2: Now in the Cloud9 CLI:
+
+`Kubectl get nodes`
+
+Go to each EC2 instance of node, click on networking tab —> show there are many IPs assigned to the node
+
+
