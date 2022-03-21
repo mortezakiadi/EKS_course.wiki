@@ -102,7 +102,9 @@ Use Cloudformation to build that VPC
 
 3-10: See how the VPC looks like (NAT instances, public subnets, private subnets)
 
-3-11: (in a different browser)-->  switch role
+3-11: ### Creating Control Plane
+
+(in a different browser)-->  switch role
 
 Switch role to `EKSClusterCreator`
 
@@ -121,3 +123,11 @@ In the `VPC`, we select the VPC that we have created before and in the subnet—
 `Logging`—> all Disabled for now —> we enable them later
 
 Click on `Create`
+
+3-12: After the cluster is created we see the following information:
+
+`API server endpoint`
+
+`Certificate Authority `
+
+Both of them are available to you through console when you the EKS control plane is created 
