@@ -506,5 +506,13 @@ and make sure that is installed in the `kube-system` namespace:
 
 20-6) Show the replica that goes up
  
+21) Viewing Container Insights metrics: 
 
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-view-metrics.html
+
+22) A bit about logs:
+
+![image](https://user-images.githubusercontent.com/78783675/159359321-82c0d5b3-fe6b-497c-9a4a-4df4281a3328.png)
+
+23) 
 
