@@ -9,3 +9,6 @@ Welcome to the EKS_course wiki!
 <img width="739" alt="image" src="https://user-images.githubusercontent.com/78783675/159196127-fd2678d9-f2b8-4e99-95a6-bd384b2bd2bd.png">
 
 
+3) **Pod to Node Affinity**
+
+<img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159197239-f06ae4b8-31dc-4338-b240-eb0b3f18cbe4.png">
