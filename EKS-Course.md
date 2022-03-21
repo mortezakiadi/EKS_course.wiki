@@ -1,11 +1,11 @@
 Welcome to the EKS_course wiki!
 
 # Module 1:
-[12 Factor](12factor.net)
+1) [12 Factor](12factor.net)
 
 
-**Static Provisioning:**
+2) **Static Provisioning:**
 
 <img width="739" alt="image" src="https://user-images.githubusercontent.com/78783675/159196127-fd2678d9-f2b8-4e99-95a6-bd384b2bd2bd.png">
 
-**Dynamic Provisioning:**
+
