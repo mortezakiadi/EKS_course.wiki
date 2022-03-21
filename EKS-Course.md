@@ -598,7 +598,13 @@ https://www.eksworkshop.com/beginner/160_advanced-networking/secondary_cidr/
 ![image](https://user-images.githubusercontent.com/78783675/159363932-096dd966-e92d-4ccc-a41f-ba06273c0ecd.png)
 
 
+9) Getting started with AWS App Mesh and Amazon EKS:
 
+https://aws.amazon.com/blogs/containers/getting-started-with-app-mesh-and-eks/
+
+10) Learning AWS App Mesh:
+
+https://aws.amazon.com/blogs/compute/learning-aws-app-mesh/
 
 
 
