@@ -281,7 +281,7 @@ We “`enable`” it.
 
 7) Click on the Charts —> it goes to `https://artifacthub.io/`
 
-8)Install the Helm in the Cloud9 server:
+8) Install the Helm in the Cloud9 server:
 
 The documentation to install helm is in this path:  `https://helm.sh/docs/intro/install/`
 
@@ -291,7 +291,7 @@ The documentation to install helm is in this path:  `https://helm.sh/docs/intro/
 
 `helm version`
 
-10)Check if any help repo is set:
+10) Check if any help repo is set:
 
 `helm repo list`
 
