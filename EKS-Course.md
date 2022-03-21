@@ -514,5 +514,21 @@ https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insight
 
 ![image](https://user-images.githubusercontent.com/78783675/159359767-9536a34f-7f1b-4c5d-8d67-9eadf5be8bee.png)
 
-23) 
+23) Difference between fluentbit and fluentd:
+
+https://docs.fluentbit.io/manual/about/fluentd-and-fluent-bit
+
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-EKS-logs.html#Container-Insights-EKS-logs-performance
+
+
+24) Centralized Container Logging with Fluent Bit:
+
+https://aws.amazon.com/blogs/opensource/centralized-container-logging-fluent-bit/
+
+25) Fluent Bit for Amazon EKS on AWS Fargate is here:
+
+https://aws.amazon.com/blogs/containers/fluent-bit-for-amazon-eks-on-aws-fargate-is-here/
+
+
+
 
