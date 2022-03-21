@@ -426,4 +426,20 @@ https://github.com/feiskyer/kubernetes-handbook/blob/master/en/addons/metrics.md
 
 ![image](https://user-images.githubusercontent.com/78783675/159297657-0a0f0901-c173-4798-8bfa-da1b2fc62c52.png)
 
-8) 
+8) Fluent Bit Integration in CloudWatch Container Insights for EKS:
+
+https://aws.amazon.com/blogs/containers/fluent-bit-integration-in-cloudwatch-container-insights-for-eks/
+
+9) Workshops - Observability:
+
+https://awsworkshop.io/categories/observability/
+
+10) To sent the logs and Metrics to the CloudWatch, you need two things:
+
+10-1) We are going to add a new policy to the worker nodes role. The policy is called the `<<CloudWatchAgentServerPolicy>>` . We should let the worker nodes to have permission to send logs and metrics to the CloudWatch, so you assign it to the worker node's profile.
+
+10-2) Installing the agents on the Worker nodes to push the logs and metric to the CloudWatch. For that we need to create two Daemon sets:
+
+11) Check if there is any information about the EKS cluster in the Container Insight.
+
+12) To install the agents, see this path:
