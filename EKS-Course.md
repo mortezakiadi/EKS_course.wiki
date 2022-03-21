@@ -583,7 +583,22 @@ USING SECONDARY CIDRS WITH EKS:
 https://www.eksworkshop.com/beginner/160_advanced-networking/secondary_cidr/
 
 
-1) Service Mesh:
+8) Service Mesh:
+
+![image](https://user-images.githubusercontent.com/78783675/159363371-c5a41705-d84e-401f-b9ed-e1faa1c33147.png)
+
+
+![image](https://user-images.githubusercontent.com/78783675/159363489-132a6b7b-ec68-4a9d-846f-9f25726b6d62.png)
+
+
+![image](https://user-images.githubusercontent.com/78783675/159363615-d0f79e8d-cc94-465c-815f-a46dfb206a29.png)
+
+
+
+![image](https://user-images.githubusercontent.com/78783675/159363932-096dd966-e92d-4ccc-a41f-ba06273c0ecd.png)
+
+
+
 
 
 
