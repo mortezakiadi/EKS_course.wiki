@@ -19,4 +19,4 @@ Welcome to the EKS_course wiki!
 
 5) [Raft](https://github.com/etcd-io/etcd/tree/master/raft)
 
-6)
+# Module 2:
