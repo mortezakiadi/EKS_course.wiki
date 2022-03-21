@@ -529,13 +529,63 @@ https://aws.amazon.com/blogs/opensource/centralized-container-logging-fluent-bit
 
 https://aws.amazon.com/blogs/containers/fluent-bit-for-amazon-eks-on-aws-fargate-is-here/
 
-# Module 7:
+# Module 6:
 
 1) Horizontal cluster-proportional-autoscaler container
 
 https://github.com/kubernetes-sigs/cluster-proportional-autoscaler
 
 2) cluster-proportional-as.yaml
+
+# Module 7:
+
+1) Security groups for pods:
+https://docs.aws.amazon.com/eks/latest/userguide/security-groups-for-pods.html
+
+2) Design considerations for IP in EKS cluster:
+
+eni-max-pods.txt: `https://github.com/awslabs/amazon-eks-ami/blob/master/files/eni-max-pods.txt`
+
+Assigning prefixes to Amazon EC2 network interfaces:
+
+`https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-prefix-eni.html`
+
+`https://aws.amazon.com/blogs/containers/amazon-vpc-cni-increases-pods-per-node-limits/`
+
+Optimize IP addresses usage by pods in your Amazon EKS cluster: 
+
+`https://aws.amazon.com/blogs/containers/optimize-ip-addresses-usage-by-pods-in-your-amazon-eks-cluster/`
+
+
+3) amazon-vpc-cni-k8s:
+
+https://github.com/aws/amazon-vpc-cni-k8s
+
+4) How do I expose the Kubernetes services running on my Amazon EKS cluster?
+
+https://aws.amazon.com/premiumsupport/knowledge-center/eks-kubernetes-services-cluster/
+
+5) Creating CLB and NLB for the EKS cluster
+
+6) Application load balancing on Amazon EKS
+
+https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html
+
+7) Out of IP space in your VPC?
+
+What is Amazon VPC?
+`https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html`
+
+How do I use multiple CIDR ranges with Amazon EKS?
+`https://aws.amazon.com/premiumsupport/knowledge-center/eks-multiple-cidr-ranges/`
+
+USING SECONDARY CIDRS WITH EKS:
+https://www.eksworkshop.com/beginner/160_advanced-networking/secondary_cidr/
+
+
+1) Service Mesh:
+
+
 
 
 
