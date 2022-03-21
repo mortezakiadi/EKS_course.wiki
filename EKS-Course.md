@@ -275,7 +275,117 @@ We “`enable`” it.
 
 5) Helm Releases vs Helm Revisions
 
-<img width="1336" alt="image" src="https://user-images.githubusercontent.com/78783675/159289268-0810c2a9-2d67-41f0-ad19-79e35014e66e.png">
+<img width="1336" alt="image" src="https://user-images.githubusercontent.com/78783675/159289534-a61b7615-b439-4ee7-9239-ee8d0b4901d2.png">
 
+6) Helm site: helm site: `https://helm.sh/`
+
+7) Click on the Charts —> it goes to `https://artifacthub.io/`
+
+8)Install the Helm in the Cloud9 server:
+
+The documentation to install helm is in this path:  `https://helm.sh/docs/intro/install/`
+
+`curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash`
+
+9) Type the following command to confirm the helm is installed:
+
+`helm version`
+
+10)Check if any help repo is set:
+
+`helm repo list`
+
+11) let’s add a repo to the local Helm. We add the EKS repo that the EKS team put together to install the applications related to the EKS by the helm charts:
+
+`https://github.com/aws/eks-charts`
+
+
+`helm repo add eks https://aws.github.io/eks-charts`
+
+12) Check if any help repo is set now:
+
+`helm repo list`
+
+13) Then you can search inside this added repo. Let’s search for the phrase "fluent" and see what it returns:
+
+`helm search repo eks fluent`
+
+14) What you see is the path to the chart in the repo: `eks/aws-for-fluent-bit` . We need to use this path when we want to install that chart.
+
+15) Let’s install fluent-bit now. If you are not familiar with the fluent-bit, that is a package that collects the logs from nodes. It’s a log collector.So it’s better we install that inside the `kube-system` namespace. Here is the way you install it:
+
+`helm install aws-for-fluent-bit --namespace kube-system eks/aws-for-fluent-bit`
+
+16) Now you can check if fluent-bit has been deployed in the kube-system namespace:
+
+`kubectl get ds -n kube-system`
+
+17) Let’s pretend one month has passed and now you want to upgrade the existing fluent-bit release:
+
+`helm upgrade aws-for-fluent-bit -n kube-system eks/aws-for-fluent-bit`
+
+18)  What is changed in the revision #?
+
+19) You can see the current release version by running:
+
+ `helm list  -n kube-system`
+
+or to see all releases in all namespaces: 
+
+`helm list -A`
+
+20) You can see all the history of this release by running: 
+
+`helm history  -n kube-system aws-for-fluent-bit`
+
+21) If you are not happy with this release you can rollback to previous release and before we run it, we can dry run the command:
+
+`helm rollback aws-for-fluent-bit 1 -n kube-system —dry-run`
+
+NOTE: There is no guarantee that if dry-run works, it will absolutely work 
+
+22) Now let’s roll back:
+
+`helm rollback aws-for-fluent-bit 1 -n kube-system`
+
+23) Run `helm list -A` to see the current revision: now is revision 3
+
+24) Now we want to create a chart for our application. Remember we had an application called `myapp`.I want to create a chart for that!
+
+25) Create a Skelton for the chart:
+
+`helm create myapp`
+
+26) A new directory is created, `cd` to it and see what is inside
+
+27) There are lots of files in the templates' folder. Let's delete them all and replace/ copy the  `deployment.yml` to this folder
+
+28) Now let’s try to install the same `myapp` again through helm this time and for that we run the following command:
+
+`cd myapp`
+
+
+`helm install myreleaseapp .`
+
+29) It gives an error message:
+
+_Error: rendered manifests contain a resource that already exists. Unable to continue with install: Deployment "myapp" in namespace "default" exists_
+
+30) Let's check that:
+
+`kubectl get deployment`
+
+31) One way to fix this problem is to change the `deployment.yml` as shown below:
+
+`metadata:`
+  `name: {{ .Release.Name }}`
+
+
+32) Let run the following command again:
+
+`helm install myreleaseapp .`
+
+33) Run:
+` kubectl get deploy`
 
 
