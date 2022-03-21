@@ -102,7 +102,7 @@ Use Cloudformation to build that VPC
 
 3-10: See how the VPC looks like (NAT instances, public subnets, private subnets)
 
-3-11: ### Creating Control Plane
+3-11: ###Creating Control Plane###
 
 (in a different browser)-->  switch role
 
