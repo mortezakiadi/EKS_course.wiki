@@ -36,7 +36,7 @@ Welcome to the EKS_course wiki!
 
 1) [eksctl](https://eksctl.io/)
 
-2) Creating a docker image on the Cloud9 server:
+2) **Creating a docker image on the Cloud9 server:**
 
 2-1) Create m3 folder
 
