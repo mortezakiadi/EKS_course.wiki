@@ -1,7 +1,7 @@
 Welcome to the EKS_course wiki!
 
 # Module 1:
-1) [12 Factor](12factor.net)
+1) [12 Factor](https://12factor.net/)
 
 
 2) **Static Provisioning:**
