@@ -57,9 +57,9 @@ Welcome to the EKS_course wiki!
 2-9) preview
 
 
-3) Installing the tools on the Cloud9 server:
+3) **Installing the tools on the Cloud9 server:**
 
-3-1: 
+3-1) 
 
 `curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
@@ -67,25 +67,25 @@ Welcome to the EKS_course wiki!
 
 `sudo ./aws/install`
 
-3-2:
+3-2)
 
 `aws  —version`
 
-3-3: Checking the Cloud9 instance role:
+3-3) Checking the Cloud9 instance role:
 
 
 `aws sts get-caller-identity `
 
-3-4: Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
+3-4) Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
 
-3-5: 
+3-5) 
 
 `aws sts get-caller-identity`
 
-3-6:
+3-6)
 In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credentials—> disable AWS managed temporary credentials
 
-3-7: install kubectl 
+3-7) install kubectl 
 
 `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
 
@@ -95,13 +95,13 @@ In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credent
 
 `kubectl version  -short`
 
-3-8: Showing the roles in IAM:
+3-8) Showing the roles in IAM:
 
 `EKSClusterCreator`
 
 `EKSClusterRole `
 
-3-9: We need to create a VPC for our cluster. I use the instruction in this link:
+3-9) We need to create a VPC for our cluster. I use the instruction in this link:
 [VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
 (https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
 
@@ -109,9 +109,9 @@ We use **Public and private subnets** —> there is a cloud formation template p
 
 Use Cloudformation to build that VPC
 
-3-10: See how the VPC looks like (NAT instances, public subnets, private subnets)
+3-10) See how the VPC looks like (NAT instances, public subnets, private subnets)
 
-3-11: Creating Control Plane
+3-11) Creating Control Plane
 
 (in a different browser)-->  switch role
 
