@@ -37,15 +37,25 @@ Welcome to the EKS_course wiki!
 1) [eksctl](https://eksctl.io/)
 
 2) Creating a docker image on the Cloud9 server:
+
 2-1: Create m3 folder
+
 2-2: cd m3
+
 2-3: Copy files into m3 folder
+
 2-4: What is inside each file?
+
 2-5: docker images
+
 2-6: docker build -t myapp .
+
 2-7: docker images
+
 2-8: docker run  - - name container1 -dp 8080:80 myapp
+
 2-9: preview
+
 
 3) Installing the tools on the Cloud9 server:
 
