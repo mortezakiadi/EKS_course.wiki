@@ -288,26 +288,26 @@ Useful links:
 
 3) **Use the image in ECR and create a pod:**
 
-3-1)  We have an image in ECR, let’s deploy that app in the Kubernetes
+> 3-1)  We have an image in ECR, let’s deploy that app in the Kubernetes
 
-3-2) Create a folder called “`m4`” folder in the Cloud9
+> 3-2) Create a folder called “`m4`” folder in the Cloud9
 
-3-3) Upload the `Deployment.yml` to “M4” folder in the Cloud9.
+> 3-3) Upload the `Deployment.yml` to “M4” folder in the Cloud9.
 
-3-4)  `cd m4`
+> 3-4)  `cd m4`
 
-3-5)  Change the image path to the image we created in the ECR
+> 3-5)  Change the image path to the image we created in the ECR
 
-3-6)  Run: 
-`kubectl get deployment` —> there is no deployment 
+> 3-6)  Run: 
+> `kubectl get deployment` —> there is no deployment 
 
-3-7) Run :
+> 3-7) Run :
 
- `kubectl apply -f deployment.yml`
+>  `kubectl apply -f deployment.yml`
 
-3-8)  Run:
+> 3-8)  Run:
 
-`kubectl get deployment `
+> `kubectl get deployment `
 
 ---------
 4) **Helm**
@@ -330,113 +330,114 @@ Useful links:
 
 -------
 
+5) **Install the Helm in the Cloud9 server:**
 
-8) Install the Helm in the Cloud9 server:
+> 5-1) The documentation to install helm is in this path:  `https://helm.sh/docs/intro/install/`
 
-The documentation to install helm is in this path:  `https://helm.sh/docs/intro/install/`
+> The command to install the helm is: 
 
-`curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash`
+> `curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash`
 
-9) Type the following command to confirm the helm is installed:
+> 5-2) Type the following command to confirm the helm is installed:
 
-`helm version`
+> `helm version`
 
-10) Check if any help repo is set:
+> 5-3) Check if any help repo is set:
 
-`helm repo list`
+> `helm repo list`
 
-11) let’s add a repo to the local Helm. We add the EKS repo that the EKS team put together to install the applications related to the EKS by the helm charts:
+> 5-4) let’s add a repo to the local Helm. We add the EKS repo that the EKS team put together to install the applications related to the EKS by the helm charts:
 
-`https://github.com/aws/eks-charts`
+> `https://github.com/aws/eks-charts`
 
 
-`helm repo add eks https://aws.github.io/eks-charts`
+> `helm repo add eks https://aws.github.io/eks-charts`
 
-12) Check if any help repo is set now:
+> 5-5) Check if any help repo is set now:
 
-`helm repo list`
+> `helm repo list`
 
-13) Then you can search inside this added repo. Let’s search for the phrase "fluent" and see what it returns:
+> 5-6) Then you can search inside this added repo. Let’s search for the phrase "fluent" and see what it returns:
 
-`helm search repo eks fluent`
+> `helm search repo eks fluent`
 
-14) What you see is the path to the chart in the repo: `eks/aws-for-fluent-bit` . We need to use this path when we want to install that chart.
+> 5-7) What you see is the path to the chart in the repo: `eks/aws-for-fluent-bit` . We need to use this path when we want to install that chart.
 
-15) Let’s install fluent-bit now. If you are not familiar with the fluent-bit, that is a package that collects the logs from nodes. It’s a log collector.So it’s better we install that inside the `kube-system` namespace. Here is the way you install it:
+> 5-8) Let’s install fluent-bit now. If you are not familiar with the fluent-bit, that is a package that collects the logs from nodes. It’s a log collector.So it’s better we install that inside the `kube-system` namespace. Here is the way you install it:
 
-`helm install aws-for-fluent-bit --namespace kube-system eks/aws-for-fluent-bit`
+> `helm install aws-for-fluent-bit --namespace kube-system eks/aws-for-fluent-bit`
 
-16) Now you can check if fluent-bit has been deployed in the kube-system namespace:
+> 5-9) Now you can check if fluent-bit has been deployed in the kube-system namespace:
 
-`kubectl get ds -n kube-system`
+> `kubectl get ds -n kube-system`
 
-17) Let’s pretend one month has passed and now you want to upgrade the existing fluent-bit release:
+> 5-10) Let’s pretend one month has passed and now you want to upgrade the existing fluent-bit release:
 
-`helm upgrade aws-for-fluent-bit -n kube-system eks/aws-for-fluent-bit`
+> `helm upgrade aws-for-fluent-bit -n kube-system eks/aws-for-fluent-bit`
 
-18)  What is changed in the revision #?
+> 5-11)  What is changed in the revision #?
 
-19) You can see the current release version by running:
+> 5-12) You can see the current release version by running:
 
- `helm list  -n kube-system`
+>  `helm list  -n kube-system`
 
-or to see all releases in all namespaces: 
+> or to see all releases in all namespaces: 
 
-`helm list -A`
+> `helm list -A`
 
-20) You can see all the history of this release by running: 
+> 5-13) You can see all the history of this release by running: 
 
-`helm history  -n kube-system aws-for-fluent-bit`
+> `helm history  -n kube-system aws-for-fluent-bit`
 
-21) If you are not happy with this release you can rollback to previous release and before we run it, we can dry run the command:
+> 5-14) If you are not happy with this release you can rollback to previous release and before we run it, we can dry run the command:
 
-`helm rollback aws-for-fluent-bit 1 -n kube-system —dry-run`
+> `helm rollback aws-for-fluent-bit 1 -n kube-system`
+>  
+> 5-15) Run `helm list -A` to see the current revision: now is revision 3
 
-NOTE: There is no guarantee that if dry-run works, it will absolutely work 
+------
 
-22) Now let’s roll back:
+6) **Create a chart for your application**
 
-`helm rollback aws-for-fluent-bit 1 -n kube-system`
+6-1) Remember we had an application called `myapp`.I want to create a chart for that!
 
-23) Run `helm list -A` to see the current revision: now is revision 3
-
-24) Now we want to create a chart for our application. Remember we had an application called `myapp`.I want to create a chart for that!
-
-25) Create a Skelton for the chart:
+6-2) Create a Skelton for the chart:
 
 `helm create myapp`
 
-26) A new directory is created, `cd` to it and see what is inside
+6-3) A new directory is created, `cd` to it and see what is inside
 
-27) There are lots of files in the templates' folder. Let's delete them all and replace/ copy the  `deployment.yml` to this folder
+6-4) There are lots of files in the templates' folder. Let's delete them all and replace/ copy the  `deployment.yml` to this folder
 
-28) Now let’s try to install the same `myapp` again through helm this time and for that we run the following command:
+6-5) Now let’s try to install the same `myapp` again through helm this time and for that we run the following command:
 
 `cd myapp`
 
 
 `helm install myreleaseapp .`
 
-29) It gives an error message:
+6-6) It gives an error message:
 
 _Error: rendered manifests contain a resource that already exists. Unable to continue with install: Deployment "myapp" in namespace "default" exists_
 
-30) Let's check that:
+6-7) Let's check that:
 
 `kubectl get deployment`
 
-31) One way to fix this problem is to change the `deployment.yml` as shown below:
+6-8) One way to fix this problem is to change the `deployment.yml` as shown below:
 
 `metadata:`
+
   `name: {{ .Release.Name }}`
 
 
-32) Let run the following command again:
+6-9) Let run the following command again:
 
 `helm install myreleaseapp .`
 
-33) Run:
+6-10) Run:
 ` kubectl get deploy`
+
 
 # Module 5:
 
