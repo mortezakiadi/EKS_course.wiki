@@ -714,7 +714,10 @@ AWS Secret Sidecar Injector:
 How to use AWS Secrets & Configuration Provider with your Kubernetes Secrets Store CSI driver:
 
 `https://aws.amazon.com/blogs/security/how-to-use-aws-secrets-configuration-provider-with-kubernetes-secrets-store-csi-driver/`
+
 -------
+
+
 1) Control Plane and Worker Nodes:
 
 <img width="678" alt="image" src="https://user-images.githubusercontent.com/78783675/159365489-beb3b5c9-1ae4-4cbd-87ec-241d788441ff.png">
