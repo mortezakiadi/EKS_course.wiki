@@ -689,31 +689,31 @@ Useful links:
 -----
 
 Amazon EKS cluster endpoint access control:
-> `https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html`
+> https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html
 
 Container Scanning:
 > 3-1) Twistlock:
 
-> `https://github.com/twistlock`
+> https://github.com/twistlock
 
 > 3-2) Aqua:
-> `https://www.aquasec.com/`
+> https://www.aquasec.com/
 
 How is Bottlerocket different from Amazon Linux?
 
-`https://aws.amazon.com/bottlerocket/faqs/`
+> https://aws.amazon.com/bottlerocket/faqs/
 
 AWS Secrets Controller PoC: integrating AWS Secrets Manager with Kubernetes:
 
-`https://aws.amazon.com/blogs/containers/aws-secrets-controller-poc/`
+> https://aws.amazon.com/blogs/containers/aws-secrets-controller-poc/
 
 AWS Secret Sidecar Injector:
 
-`https://github.com/aws-samples/aws-secret-sidecar-injector`
+> https://github.com/aws-samples/aws-secret-sidecar-injector
 
 How to use AWS Secrets & Configuration Provider with your Kubernetes Secrets Store CSI driver:
 
-`https://aws.amazon.com/blogs/security/how-to-use-aws-secrets-configuration-provider-with-kubernetes-secrets-store-csi-driver/`
+> https://aws.amazon.com/blogs/security/how-to-use-aws-secrets-configuration-provider-with-kubernetes-secrets-store-csi-driver/
 
 -------
 
@@ -729,18 +729,18 @@ Useful links:
 
 Kubernetes change log:
 
-> `https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG`
+> https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG
 
 Amazon EKS Kubernetes versions
-> `https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html`
+> https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html
 
 Self-managed node updates:
 
-> `https://docs.aws.amazon.com/eks/latest/userguide/update-workers.html`
+> https://docs.aws.amazon.com/eks/latest/userguide/update-workers.html
 
 Amazon EKS platform versions:
 
-> `https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html`
+> https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html
 
 
 
