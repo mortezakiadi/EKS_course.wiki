@@ -1,40 +1,59 @@
 Welcome to the EKS_course wiki!
 
 # Module 1:
+Useful Links
+-------------
+
 1) [12-Factor App](https://12factor.net/) and [CNCF landscape](https://landscape.cncf.io/)
 
+2) [OCI Image Spec](https://github.com/opencontainers/image-spec/releases/download/v1.0.1/oci-image-spec.-v1.0.1.pdf)
 
-2) **Static Provisioning:**
+3) [Raft](https://github.com/etcd-io/etcd/tree/master/raft)
+
+------------
+
+4) **Static Provisioning:**
 
 <img width="739" alt="image" src="https://user-images.githubusercontent.com/78783675/159196127-fd2678d9-f2b8-4e99-95a6-bd384b2bd2bd.png">
 
 
-3) **Pod to Node Affinity**
+5) **Pod to Node Affinity**
 
 <img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159197239-f06ae4b8-31dc-4338-b240-eb0b3f18cbe4.png">
 
-4) **Pod to Pod (affinity and anti-affinity)**
+6) **Pod to Pod (affinity and anti-affinity)**
 
-[OCI Image Spec](https://github.com/opencontainers/image-spec/releases/download/v1.0.1/oci-image-spec.-v1.0.1.pdf)
-5) [Raft](https://github.com/etcd-io/etcd/tree/master/raft)
+<img width="834" alt="image" src="https://user-images.githubusercontent.com/78783675/159836103-3a61a764-af66-4dd5-b5eb-549b606881e5.png">
+
 
 # Module 2:
+
+Useful Links:
+--------------
 
 1) [EKS Best Practices](https://aws.github.io/aws-eks-best-practices/reliability/docs/)
 
 2) [Open Source at AWS](https://aws.github.io/)
 
-3) **EKS Interfaces**
+3) [Amazon EKS optimized Amazon Linux AMI versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-linux-ami-versions.html)
+
+4) [Admission Controllers](https://kubernetes.io/blog/2019/03/21/a-guide-to-kubernetes-admission-controllers/)
+
+---------------
+
+5) **EKS Interfaces**
 
 <img width="1022" alt="image" src="https://user-images.githubusercontent.com/78783675/159197787-ddd36791-e751-4499-8601-4cc7daa4864b.png">
 
-4) [Amazon EKS optimized Amazon Linux AMI versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-linux-ami-versions.html)
-
-5) [Admission Controllers](https://kubernetes.io/blog/2019/03/21/a-guide-to-kubernetes-admission-controllers/)
 
 # Module 3:
 
-1) [eksctl](https://eksctl.io/)
+Useful links
+------------
+
+1) [eksctl documentation](https://eksctl.io/)
+
+------------
 
 2) **Creating a docker image on the Cloud9 server:**
 
@@ -55,6 +74,17 @@ Welcome to the EKS_course wiki!
 2-8) docker run  - - name container1 -dp 8080:80 myapp
 
 2-9) preview
+
+
+
+3) **Checking the prerequisites to create a cluster:**
+
+3-1) We need to have the roles
+
+3-2) We need to have the VPC:
+Use instruction in this link:
+[VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+(https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
 
 
 3) **Installing the tools on the Cloud9 server:**
@@ -95,19 +125,11 @@ In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credent
 
 `kubectl version  -short`
 
-3-8) Showing the roles in IAM:
 
-`EKSClusterCreator`
 
-`EKSClusterRole `
+3-9) 
 
-3-9) We need to create a VPC for our cluster. I use the instruction in this link:
-[VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
-(https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
 
-We use **Public and private subnets** —> there is a cloud formation template provided by the EKS team in that section
-
-Use Cloudformation to build that VPC
 
 3-10) See how the VPC looks like (NAT instances, public subnets, private subnets)
 
