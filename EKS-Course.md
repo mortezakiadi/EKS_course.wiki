@@ -613,13 +613,13 @@ Design considerations for IP in EKS cluster:
 
 Assigning prefixes to Amazon EC2 network interfaces:
 
-> `https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-prefix-eni.html`
+> https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-prefix-eni.html
 
-> `https://aws.amazon.com/blogs/containers/amazon-vpc-cni-increases-pods-per-node-limits/`
+> https://aws.amazon.com/blogs/containers/amazon-vpc-cni-increases-pods-per-node-limits/
 
 Optimize IP addresses usage by pods in your Amazon EKS cluster: 
 
-> `https://aws.amazon.com/blogs/containers/optimize-ip-addresses-usage-by-pods-in-your-amazon-eks-cluster/`
+> https://aws.amazon.com/blogs/containers/optimize-ip-addresses-usage-by-pods-in-your-amazon-eks-cluster/
 
 amazon-vpc-cni-k8s:
 
@@ -634,13 +634,13 @@ Application load balancing on Amazon EKS
 > https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html
 
 What is Amazon VPC?
-> `https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html`
+> https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 
 How do I use multiple CIDR ranges with Amazon EKS?
-> `https://aws.amazon.com/premiumsupport/knowledge-center/eks-multiple-cidr-ranges/`
+> https://aws.amazon.com/premiumsupport/knowledge-center/eks-multiple-cidr-ranges/
 
 USING SECONDARY CIDRS WITH EKS:
-> `https://www.eksworkshop.com/beginner/160_advanced-networking/secondary_cidr/
+> https://www.eksworkshop.com/beginner/160_advanced-networking/secondary_cidr/
 
 Getting started with AWS App Mesh and Amazon EKS:
 
