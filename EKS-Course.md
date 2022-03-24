@@ -57,91 +57,48 @@ Useful links
 
 2) **Creating a docker image on the Cloud9 server:**
 
-2-1) Create m3 folder
+> 2-1) Create m3 folder
 
-2-2) cd m3
+> 2-2) cd m3
 
-2-3) Copy files into m3 folder
+> 2-3) Copy files into m3 folder
 
-2-4) What is inside each file?
+> 2-4) What is inside each file?
 
-2-5) docker images
+> 2-5) docker images
 
-2-6) docker build -t myapp .
+> 2-6) docker build -t myapp .
 
-2-7) docker images
+> 2-7) docker images
 
-2-8) docker run  - - name container1 -dp 8080:80 myapp
+> 2-8) docker run  - - name container1 -dp 8080:80 myapp
 
-2-9) preview
+> 2-9) preview
 
-
+------------------------
 
 3) **Checking the prerequisites to create a cluster:**
 
-3-1) We need to have the roles
+> 3-1) We need to 3 roles:
+> A role to create a cluster
+> A role to be assigned to the control plane servers
+> A role to be assigned to the worker nodes
 
-3-2) We need to have the VPC:
-Use instruction in this link:
-[VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
-(https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+> 3-2) We need to have the VPC to locate the worker nodes and Load balancer:
+> Use instruction in this link:
+> [VPC link](https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+> (https://docs.aws.amazon.com/eks/latest/userguide/create-public-private-vpc.html)
+> Let's review how a VPC that we have created for this class looks like (NAT instances, public subnets, private subnets)
 
+---------------------------
 
-3) **Installing the tools on the Cloud9 server:**
+**4) Creating Control Plane**
 
-3-1) 
+(in a different browser)-->  switch role --> Switch role to ``EKSClusterCreator``
 
-`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
+Create EKS cluster: Name —> `MyCluster`
 
-`unzip awscliv2.zip`
-
-`sudo ./aws/install`
-
-3-2)
-
-`aws  —version`
-
-3-3) Checking the Cloud9 instance role:
-
-
-`aws sts get-caller-identity `
-
-3-4) Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
-
-3-5) 
-
-`aws sts get-caller-identity`
-
-3-6)
-In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credentials—> disable AWS managed temporary credentials
-
-3-7) install kubectl 
-
-`curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
-
-`chmod +x kubectl`
-
-`sudo mv kubectl /usr/local/bin`
-
-`kubectl version  -short`
-
-
-
-3-9) 
-
-
-
-3-10) See how the VPC looks like (NAT instances, public subnets, private subnets)
-
-3-11) Creating Control Plane
-
-(in a different browser)-->  switch role
-
-Switch role to `EKSClusterCreator`
-
-Create EKS cluster: Name —> MyCluster
-
-Role: this is the Role that the EKS will use to use your account—> Select EKSClusterRole
+Role: this is the Role that the EKS will use to use your account—> Select `EKSClusterRole`
 
 `Secret Encryption`—> If we want to use Envelop encryption, we use this feature 
 
@@ -155,7 +112,7 @@ In the `VPC`, we select the VPC that we have created before and in the subnet—
 
 Click on `Create`
 
-3-12: After the cluster is created we see the following information:
+After the cluster is created we see the following information:
 
 `API server endpoint`
 
@@ -163,155 +120,216 @@ Click on `Create`
 
 Both of them are available to you through console when you the EKS control plane is created 
 
-4: Updating the KubeConfig file on the Cloud9 server:
+-------------------
 
-4-1: At this point there is no API server configuration:
+5) **Installing the tools on the Cloud9 server:**
 
-`kubectl version --short `
+> 5-1) Installing aws cli:
 
-4-2: Run:
- `aws eks help`
+> `curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
-we want to use _update-kubeconfig_
+> `unzip awscliv2.zip`
+
+> `sudo ./aws/install`
+
+> `aws  —version`
+
+> 5-2) Checking the Cloud9 instance role:
+
+> `aws sts get-caller-identity `
+
+> 5-3 ) If it is not already assigned: Assign "Cloud9-wks" to the Cloud9 server (it has full admin access)
+
+> and check if that role is assigned to the instance: 
+
+> `aws sts get-caller-identity`
+
+> 5-4) To fix the problem: In the cloud9 page —> settings (on the right side)—> AWS Setting—> Credentials—> disable AWS managed temporary credentials. Check the assigned role again:
+> `aws sts get-caller-identity`
+
+> 5-5) install kubectl 
+
+> `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
+
+> `chmod +x kubectl`
+
+> `sudo mv kubectl /usr/local/bin`
+
+> `kubectl version  -short`
+
+-------------------
+
+6: **Updating the KubeConfig file on the Cloud9 server:**
+
+> 6-1)  At this point there is no API server configuration on the Cloud9 server:
+
+> `kubectl version --short `
+
+> 6-2) To configure that we use aws cli. First we check what we can do with the `aws eks` command. Run:
+>  `aws eks help`
+
+> The two following commands are useful:
+
+> To see the number of clusters and they names --> `list-clusters`
+> To create and configure the kubeconfig file --> `update-kubeconfig`
 
 
-4-3: Run:
+> 6-3)  So we run the following commands:
 
- `aws eks list-clusters`
+>  `aws eks list-clusters`
 
-so through aws cli  I can see the cluster from this workstation… that is a good sign
+> 6-4) Now we want to look into the `kube config`. For that we run the following commands: 
 
-4-4: Now we want to look into the kube config and we do that by going to home directory:
+> `cd ~`
 
-`cd ~`
-`ls -al`
+> `ls -al`
 
-4-5: The following command creates the file for you:
-
-`aws eks update-kubeconfig  —-name MyCluster`
+> `aws eks update-kubeconfig  --name MyCluster`
 
 
-After above command a new folder .kube has been created and inside that we have the config file
+> After above command a new folder `.kube` has been created and inside that we have the `config` file
 
-4-6:  In the file, the context that is the ARN of the cluster has been added. If you `cat` the config file you see the certificate-authority-data: and server IP exactly the way they are in the console
+> 6-5)  In the file, the context that is the ARN of the cluster has been added. If you `cat` the config file you see the certificate-authority-data: and server IP exactly the way they are in the console
 
-4-7: Not let’s run a command:
+-------------------
 
-`kubectl get nodes`
+7: **Checking if the Cloud9 server can query the API server:**
 
-We get login error. Why? 
+> 7-1)  Run a command:
 
-The issue is the role that we are running these commands now:
+> `kubectl get nodes`
 
-4-8: Run:
+> We get login error. Why? 
 
-`aws sts get-caller-identity`
+> The issue is the role that we are running these commands now:
 
-You see that this is not the role that we created the cluster with it. EKS does not know Cloud9-wks role, it only knows "EKSClusterCreator”
+> 7-2) Let's check what role this server has:
 
-4-9: Let’s change the role of the Cloud9 server to the **EKSClusterCreator** and run the `kubectl get nodes` again
+> `aws sts get-caller-identity`
 
-We get no resource since we do not have a worker node and that is fine.
+> You see that the assigned role is `Cloud9-wks`. This is not the role that Kubernetes knows.  Our Kubernetes only knows "EKSClusterCreator” role.
 
-4-10: Run:
+> 7-3) Let’s change the role of the Cloud9 server to the `EKSClusterCreator` and run the `kubectl get nodes` again
 
- `kubectl api-resources` 
+> 7-4) This time we do not get the error message. We get a message that no worker node is exists and that is fine.
 
-to see all the valid object types
+> 7-5) To run another command to test, run:
 
-5: Creating Worker Nodes
+>  `kubectl api-resources` 
 
-5-1: Go to EKS in console —> select the `cluster`—> select `Configuration`—>select `Compute`—> `Add NodeGroup`
+-----------------
 
-`Name: MyEKSClusterNodeGroup1`
+8: **Creating Worker Nodes**
 
-Select role: `MyEKSClusterNodeRole`
+> 8-1) Go to EKS in console —> select the `cluster`—> select `Configuration`—>select `Compute`—> `Add NodeGroup`
 
-`Next`
+> `Name: MyEKSClusterNodeGroup1`
 
-`2,6,2—> min, max, desire`
+> Select role: `MyEKSClusterNodeRole`
 
-Next step --> where the worker nodes will be located on —> best practice is to put the worker nodes in the private subnet(remove all the subnets and add the Private subnets)
+> `Next`
 
-`Create`
+> `2,6,2—> min, max, desire`
 
-5-2: Now in the Cloud9 CLI:
+> Next step --> where the worker nodes will be located on —> best practice is to put the worker nodes in the private subnet(remove all the subnets and add the Private subnets)
 
-`Kubectl get nodes`
+> `Create`
 
-Go to each EC2 instance of node, click on networking tab —> show there are many IPs assigned to the node
+> 8-2)  Now in the Cloud9 CLI:
+
+> `Kubectl get nodes`
+
+> Go to each EC2 instance of node, click on networking tab —> show there are many IPs assigned to the node
+------------
 
 # Module 4:
 
+
+Useful links:
+------------------
+
 1) [OCI Image Spec](https://github.com/opencontainers/image-spec)
 
-2) Creating a repo in ECR:
 
-2-1: Go to ECR in mgmt console
+-------------------
 
-2-1: Navigate to the sidebar and select Repositories under ECR
+**2) Creating a repo in ECR:**
 
-2-3: Click on “`Create Repository`”
+> 2-1: Go to ECR in mgmt console
 
-2-4: Notice the registry name (accountID….).  We want to create a repository inside a registry 
+> 2-1: Navigate to the sidebar and select Repositories under ECR
 
-2-5: Let’s call it `myapp`
+> 2-3: Click on “`Create Repository`”
 
-2-6: If you want to disable `image mutation`, enable “`Tag immutability`”. You can configure a repository to be immutable to prevent image tags from being overwritten. After the repository is configured for immutable tags, an error is returned if you attempt to push an image with a tag that is already in the repository.
+> 2-4: Notice the registry name (accountID….).  We want to create a repository inside a registry 
 
-2-7: In addition you can do image scanning —> this is a free feature. That uses the open source called  [Clair](https://github.com/quay/clair) 
+> 2-5: Let’s call it `myapp`
 
-It helps in identifying software vulnerabilities in your container images by using the CVE (Common Vulnerabilities and Exposures) Database. 
-We “`enable`” it.
+> 2-6: If you want to disable `image mutation`, enable “`Tag immutability`”. You can configure a repository to be immutable to prevent image tags from being overwritten. After the repository is configured for immutable tags, an error is returned if you attempt to push an image with a tag that is already in the repository.
 
-2-8: If you want to encrypt the repository, this is the time to select it, otherwise it will be unencrypted for the rest of its life. We keep it “`disabled`” for this demo.
+> 2-7: In addition you can do image scanning —> this is a free feature. That uses the open source called  [Clair](https://github.com/quay/clair) 
 
-2-9: `Create` the repository
+> It helps in identifying software vulnerabilities in your container images by using the CVE (Common Vulnerabilities and Exposures) Database. 
+> We “`enable`” it.
 
-2-10: click on `push commands`
+> 2-8: If you want to encrypt the repository, this is the time to select it, otherwise it will be unencrypted for the rest of its life. We keep it “`disabled`” for this demo.
 
-2-11: Go to m3 folder, and copy and paste the commands in the that window to the Cloud9 console, staring with login all the way down
+> 2-9: `Create` the repository
 
-2-12: Show in the console the image is pushed to the repository 
+> 2-10: click on `push commands`
 
-2-13: Click on the details in the `Vulnerabilities` column. 
+> 2-11: Go to m3 folder, and copy and paste the commands in the that window to the Cloud9 console, staring with login all the way down
 
-2-14: OK now that we have the image in ECR, let’s deploy that app in the Kubernetes
+> 2-12: Show in the console the image is pushed to the repository 
 
-2-15: Create a folder called “`m4`” folder in the Cloud9
+> 2-13: Click on the details in the `Vulnerabilities` column. 
 
-2-16: Upload the `Deployment.yml` to “M4” folder in the Cloud9.
+-----------------
 
-2-17:  `cd m4`
+3) **Use the image in ECR and create a pod:**
 
-2-18: Change the image path to the image we created in the ECR
+3-1)  We have an image in ECR, let’s deploy that app in the Kubernetes
 
-2-19: Run: 
+3-2) Create a folder called “`m4`” folder in the Cloud9
+
+3-3) Upload the `Deployment.yml` to “M4” folder in the Cloud9.
+
+3-4)  `cd m4`
+
+3-5)  Change the image path to the image we created in the ECR
+
+3-6)  Run: 
 `kubectl get deployment` —> there is no deployment 
 
-2-20: Run :
+3-7) Run :
 
  `kubectl apply -f deployment.yml`
 
-2-12: Run:
+3-8)  Run:
 
 `kubectl get deployment `
 
-3) Helm: We need to keep track of Kubernetes application's resources
+---------
+4) **Helm**
 
-<img width="664" alt="image" src="https://user-images.githubusercontent.com/78783675/159288555-84316ded-4d75-43eb-b82e-a0dd5d4f4828.png">
+> 4-1) We need to keep track of Kubernetes application's resources (package manager)
 
-4) Helm Templates
+> <img width="664" alt="image" src="https://user-images.githubusercontent.com/78783675/159288555-84316ded-4d75-43eb-b82e-a0dd5d4f4828.png">
 
-<img width="1052" alt="image" src="https://user-images.githubusercontent.com/78783675/159288876-67b445ff-fdc4-43da-bd57-a7f8816745a0.png">
+> 4-2) Helm Templates
 
-5) Helm Releases vs Helm Revisions
+> <img width="1052" alt="image" src="https://user-images.githubusercontent.com/78783675/159288876-67b445ff-fdc4-43da-bd57-a7f8816745a0.png">
 
-<img width="1336" alt="image" src="https://user-images.githubusercontent.com/78783675/159289534-a61b7615-b439-4ee7-9239-ee8d0b4901d2.png">
+> 4-3) Helm Releases vs Helm Revisions
 
-6) Helm site: helm site: `https://helm.sh/`
+> <img width="1336" alt="image" src="https://user-images.githubusercontent.com/78783675/159289534-a61b7615-b439-4ee7-9239-ee8d0b4901d2.png">
 
-7) Click on the Charts —> it goes to `https://artifacthub.io/`
+> 4-4) [Helm site](https://helm.sh/)
+
+> 4-5) Click on the Charts link on the wen site —> In the `https://artifacthub.io/`, search for wordpress
+
+-------
+
 
 8) Install the Helm in the Cloud9 server:
 
