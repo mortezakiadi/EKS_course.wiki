@@ -609,7 +609,7 @@ Security groups for pods:
 
 Design considerations for IP in EKS cluster:
 
-> eni-max-pods.txt: `https://github.com/awslabs/amazon-eks-ami/blob/master/files/eni-max-pods.txt`
+> eni-max-pods.txt: https://github.com/awslabs/amazon-eks-ami/blob/master/files/eni-max-pods.txt
 
 Assigning prefixes to Amazon EC2 network interfaces:
 
