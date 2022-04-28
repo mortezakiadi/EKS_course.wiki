@@ -597,6 +597,12 @@ NOTE: Assuming the metric server is installed.
 
 >  Verify VPA Pods: `kubectl get pods -n kube-system`
 
+>  Deploy the `application.yml` and `vpa.yml` in the VPA folder
+
+>  Run `kubectl get vpa'
+
+
+
 
 
 **Logs**
