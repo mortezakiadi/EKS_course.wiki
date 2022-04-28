@@ -579,30 +579,6 @@ https://github.com/feiskyer/kubernetes-handbook/blob/master/en/addons/metrics.md
 > `kubectl get hpa`
 
 > 9A-5) Show the replica that goes up
- 
-----------
-9B) VPA Demo:
-NOTE: Assuming the metric server is installed.
-> 9B-1) Create a folder in in the Cloud9 server called VPA 
-
-> 9B-2) CD to VPA folder and run the following commands:
-
-> Clone Repo: `git clone https://github.com/kubernetes/autoscaler.git`
-
-> `cd autoscaler/vertical-pod-autoscaler/`
-
->  Uninstall VPA (if it is installed): `./hack/vpa-down.sh`
-
->  Install new version of VPA: `./hack/vpa-up.sh`
-
->  Verify VPA Pods: `kubectl get pods -n kube-system`
-
->  Deploy the `application.yml` and `vpa.yml` in the VPA folder
-
->  Run `kubectl get vpa'
-
-
-
 
 
 **Logs**
