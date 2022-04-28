@@ -562,25 +562,35 @@ https://github.com/feiskyer/kubernetes-handbook/blob/master/en/addons/metrics.md
 
 > <img width="701" alt="image" src="https://user-images.githubusercontent.com/78783675/159301661-2fe391a4-2481-412b-b998-daa84c95ddf6.png">
 
-9) HPA Demo:
+9A) HPA Demo:
 
-> 9-1) Create a folder in in the Cloud9 server called HPA and create the `hpa.yaml`
+> 9A-1) Create a folder in in the Cloud9 server called HPA and create the `hpa.yaml`
 
-> 9-2) Run:
+> 9A-2) Run:
 
 > `kubectl get all`
 
-> 9-3) Create a new terminal and run the following command:
+> 9A-3) Create a new terminal and run the following command:
 
 > `kubectl run -i --tty load-generator --rm --image=busybox --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"`
 
-> 9-4) Go back to the first terminal and run:
+> 9A-4) Go back to the first terminal and run:
 
 > `kubectl get hpa`
 
-> 9-5) Show the replica that goes up
+> 9A-5) Show the replica that goes up
  
 ----------
+9B) VPA Demo:
+NOTE: Assuming the metric server is installed.
+> 9B-1) Create a folder in in the Cloud9 server called VPA 
+> 9B-2) CD to VPA folder and run the following commands:
+> # Clone Repo: `git clone https://github.com/kubernetes/autoscaler.git`
+> `cd autoscaler/vertical-pod-autoscaler/`
+>  `# Uninstall VPA (if it is installed): `./hack/vpa-down.sh`
+>  # Install new version of VPA: `./hack/vpa-up.sh`
+>  # Verify VPA Pods: `kubectl get pods -n kube-system`
+
 
 **Logs**
 
