@@ -608,7 +608,7 @@ Security groups for pods:
 
 Design considerations for IP in EKS cluster:
 
-> eni-max-pods.txt: https://github.com/awslabs/amazon-eks-ami/blob/master/files/eni-max-pods.txt
+> Elastic network interfaces per instance: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html
 
 Assigning prefixes to Amazon EC2 network interfaces:
 
