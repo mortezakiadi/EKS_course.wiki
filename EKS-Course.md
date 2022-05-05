@@ -643,11 +643,16 @@ USING SECONDARY CIDRS WITH EKS:
 
 ExternalName Service use cases:
 > When you want to have a service without Selector
+
 > You want to have an external database cluster in production, but in your test environment you use your own databases.
+
 > You want to point your Service to a Service in a different Namespace or on another cluster.
+
 > You are migrating a workload to Kubernetes. While evaluating the approach, you run only a portion of your backends in Kubernetes.
 
-And here ate two links to learn more about ExternalName service (please be aware that using ExternalName service has some considerations that is mentioned in the second link below:
+
+And here are two links to learn more about the ExternalName service (please be aware that using ExternalName service has some considerations that is mentioned in the second link below:
+
 > https://kubernetes.io/docs/concepts/services-networking/service/
 > https://kubernetes.io/docs/concepts/services-networking/service/#externalname
 
