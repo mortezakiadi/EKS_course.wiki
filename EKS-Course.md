@@ -702,6 +702,25 @@ Update the file
 Useful links:
 -----
 
+De-mystifying cluster networking for Amazon EKS worker nodes:
+> https://aws.amazon.com/blogs/containers/de-mystifying-cluster-networking-for-amazon-eks-worker-nodes/
+
+EKS Control Plane:
+> https://aws.github.io/aws-eks-best-practices/reliability/docs/controlplane/
+
+Amazon VPC CNI:
+> https://aws.github.io/aws-eks-best-practices/networking/vpc-cni/
+
+EKS | AWS default VPC cni tuning for small networks:
+> https://webera.blog/eks-aws-default-vpc-cni-tuning-for-small-networks-a81cbfc48549
+
+eni-max-pods.txt:
+> https://github.com/awslabs/amazon-eks-ami/blob/master/files/eni-max-pods.txt
+
+IP addresses per network interface per instance type:
+> https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI
+
+
 Amazon EKS cluster endpoint access control:
 > https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html
 
