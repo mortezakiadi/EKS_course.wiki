@@ -490,7 +490,7 @@ Fluent Bit for Amazon EKS on AWS Fargate is here:
 
 3) So we need to install the `metric server` to collect pod and node metrics. The metric server is **not** installed by default and we need to install it ourselves. The following command installs the metric server:
 
-> `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.3.6/components.yaml`
+> `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/metrics-server-helm-chart-3.8.2/components.yaml`
 
 4) When you install a metric server, two following API endpoints are exposed, one for pods and one for nodes:
 
